@@ -5,7 +5,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 /* Capital Grid — Editorial / Retro direction
-   Palette: Cream (#FBF9F5) · Ink Blue (#1B2A4A) · Validation Green (#2ECC71) · Vert flashy (#00FF85) */
+   Palette: Cream (#FBF9F5) · Ink Blue (#1B2A4A) · Validation Green jour (#386641) · Nuit (#2ECC71 / #00FF85) */
 
 @layer base {
   :root {
@@ -21,7 +21,7 @@
 
     --primary: 222 47% 20%;
     --primary-foreground: 40 33% 97%;
-    --primary-glow: 145.44304 63.2% 49.01961%;          /* validation green */
+    --primary-glow: 130 27% 32%;                        /* #386641 validation green (jour) */
 
     --secondary: 222 47% 20% / 0.05;     /* used via hsl(var(--ink) / 0.05) below */
     --secondary-foreground: 222 47% 20%;
@@ -29,19 +29,19 @@
     --muted: 40 25% 93%;
     --muted-foreground: 222 30% 35%;
 
-    --accent: 145.44304 63.2% 49.01961%;                /* validation green */
-    --accent-foreground: 224.11765 50% 13.33333%;
+    --accent: 130 27% 32%;                              /* #386641 validation green (jour) */
+    --accent-foreground: 45 33% 94%;                    /* crème #F4F1EA sur fond vert foncé */
 
     --destructive: 0 65% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 145.44304 63.2% 49.01961%;               /* validation green */
-    --success-foreground: 224.11765 50% 13.33333%;
+    --success: 130 27% 32%;                             /* #386641 validation green (jour) */
+    --success-foreground: 45 33% 94%;
 
     --border: 222 47% 20%;               /* ink blue thin lines */
     --border-strong: 222 47% 20%;
     --input: 222 47% 20%;
-    --ring: 145.44304 63.2% 49.01961%;
+    --ring: 130 27% 32%;
 
     --radius: 0.125rem;
 
@@ -52,17 +52,17 @@
     --c-america: 222 47% 20%;
     --c-oceania: 222 47% 20%;
 
-    /* Brand triad as raw tokens */
+    /* Brand triad as raw tokens — jour : vert année 70 #386641 (case ET ligne complétée) */
     --ink: 222 47% 20%;
     --cream: 40 33% 97%;
-    --retro: 145.44304 63.2% 49.01961%;
-    --badge-foreground: 224.11765 50% 13.33333%;
-    --laser-bright: 145 70% 65%;
-    --laser-tip: 145 100% 96%;
+    --retro: 130 27% 32%;                               /* #386641 — validation case (jour) */
+    --badge-foreground: 45 33% 94%;                     /* texte crème #F4F1EA sur pastille verte */
+    --laser-bright: 130 27% 42%;
+    --laser-tip: 130 35% 88%;
     --cell-border: 222 47% 20% / 0.85;
     --header-surface: 222 47% 20% / 0.05;
     --completion-foreground: 222 47% 20%;
-    --retro70: 151.29412 100% 50%;             /* #00FF85 — vert flashy */
+    --retro70: 130 27% 32%;                             /* #386641 — ligne/colonne complétée (jour) */
 
     --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -70,10 +70,10 @@
     --sidebar-foreground: 222 47% 20%;
     --sidebar-primary: 222 47% 20%;
     --sidebar-primary-foreground: 40 33% 97%;
-    --sidebar-accent: 145.44304 63.2% 49.01961%;
-    --sidebar-accent-foreground: 224.11765 50% 13.33333%;
+    --sidebar-accent: 130 27% 32%;
+    --sidebar-accent-foreground: 45 33% 94%;
     --sidebar-border: 222 47% 20%;
-    --sidebar-ring: 145.44304 63.2% 49.01961%;
+    --sidebar-ring: 130 27% 32%;
   }
 
   .dark {
@@ -106,6 +106,19 @@
     --sidebar-primary-foreground: 225.71429 48.83721% 8.43137%;
     --sidebar-accent-foreground: 224.11765 50% 13.33333%;
     --sidebar-border: 42 31.25% 93.72549% / 0.25;
+
+    /* Nuit : les verts flashy restent identiques — case #2ECC71, ligne #00FF85 */
+    --primary-glow: 145.44304 63.2% 49.01961%;          /* #2ECC71 */
+    --accent: 145.44304 63.2% 49.01961%;                /* #2ECC71 */
+    --success: 145.44304 63.2% 49.01961%;               /* #2ECC71 */
+    --ring: 145.44304 63.2% 49.01961%;
+    --retro: 145.44304 63.2% 49.01961%;                 /* #2ECC71 — validation case */
+    --retro70: 151.29412 100% 50%;                      /* #00FF85 — ligne/colonne complétée */
+    --badge-foreground: 224.11765 50% 13.33333%;        /* texte foncé #111A33 sur pastille */
+    --laser-bright: 145 70% 65%;
+    --laser-tip: 145 100% 96%;
+    --sidebar-accent: 145.44304 63.2% 49.01961%;
+    --sidebar-ring: 145.44304 63.2% 49.01961%;
   }
 }
 
@@ -160,7 +173,7 @@
     box-shadow 0.4s var(--transition-smooth);
 }
 
-/* Filled / locked state — validation green */
+/* Filled / locked state — validation green neon */
 .cg-cell[data-filled="true"] {
   background-color: hsl(var(--cream));
   border-color: hsl(var(--retro));
@@ -304,7 +317,7 @@
   100% { opacity: 0; }
 }
 
-/* ========== Completed row / column — vert flashy persistent state ========== */
+/* ========== Completed row / column — completion green persistent state ========== */
 
 .cg-cell[data-filled="true"][data-complete="true"] {
   border-color: hsl(var(--retro70));
