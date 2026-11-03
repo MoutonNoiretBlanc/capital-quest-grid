@@ -21,7 +21,7 @@
 
     --primary: 222 47% 20%;
     --primary-foreground: 40 33% 97%;
-    --primary-glow: 145.44304 63.2% 49.01961%;          /* validation green accent */
+    --primary-glow: 130 27% 32%;                        /* #386641 validation green (jour) */
 
     --secondary: 222 47% 20% / 0.05;     /* used via hsl(var(--ink) / 0.05) below */
     --secondary-foreground: 222 47% 20%;
@@ -29,19 +29,19 @@
     --muted: 40 25% 93%;
     --muted-foreground: 222 30% 35%;
 
-    --accent: 145.44304 63.2% 49.01961%;                /* validation green */
-    --accent-foreground: 224.11765 50% 13.33333%;
+    --accent: 130 27% 32%;                              /* #386641 validation green (jour) */
+    --accent-foreground: 45 33% 94%;                    /* crème #F4F1EA sur fond vert foncé */
 
     --destructive: 0 65% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 145.44304 63.2% 49.01961%;               /* repurposed: validation green */
-    --success-foreground: 224.11765 50% 13.33333%;
+    --success: 130 27% 32%;                             /* #386641 validation green (jour) */
+    --success-foreground: 45 33% 94%;
 
     --border: 222 47% 20%;               /* ink blue thin lines */
     --border-strong: 222 47% 20%;
     --input: 222 47% 20%;
-    --ring: 145.44304 63.2% 49.01961%;
+    --ring: 130 27% 32%;
 
     --radius: 0.125rem;
 
@@ -52,17 +52,17 @@
     --c-america: 222 47% 20%;
     --c-oceania: 222 47% 20%;
 
-    /* Brand triad as raw tokens */
+    /* Brand triad as raw tokens — jour : vert année 70 #386641 (case ET ligne complétée) */
     --ink: 222 47% 20%;
     --cream: 40 33% 97%;
-    --retro: 145.44304 63.2% 49.01961%;
-    --badge-foreground: 224.11765 50% 13.33333%;
-    --laser-bright: 145 70% 65%;
-    --laser-tip: 145 100% 96%;
+    --retro: 130 27% 32%;                               /* #386641 — validation case (jour) */
+    --badge-foreground: 45 33% 94%;                     /* texte crème #F4F1EA sur pastille verte */
+    --laser-bright: 130 27% 42%;
+    --laser-tip: 130 35% 88%;
     --cell-border: 222 47% 20% / 0.85;
     --header-surface: 222 47% 20% / 0.05;
     --completion-foreground: 222 47% 20%;
-    --retro70: 151.29412 100% 50%;              /* #00FF85 — completion green */
+    --retro70: 130 27% 32%;                             /* #386641 — ligne/colonne complétée (jour) */
 
     --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -70,10 +70,10 @@
     --sidebar-foreground: 222 47% 20%;
     --sidebar-primary: 222 47% 20%;
     --sidebar-primary-foreground: 40 33% 97%;
-    --sidebar-accent: 145.44304 63.2% 49.01961%;
-    --sidebar-accent-foreground: 224.11765 50% 13.33333%;
+    --sidebar-accent: 130 27% 32%;
+    --sidebar-accent-foreground: 45 33% 94%;
     --sidebar-border: 222 47% 20%;
-    --sidebar-ring: 145.44304 63.2% 49.01961%;
+    --sidebar-ring: 130 27% 32%;
   }
 
   .dark {
