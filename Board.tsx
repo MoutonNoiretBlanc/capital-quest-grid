@@ -58,8 +58,8 @@ export function Board({ grid, state, onSubmit }: BoardProps) {
       const hLeft = rowBox.right - wrapBox.left;
       const hLength = cellLeft + OFFSET - hLeft;
 
-      // Rose flashy pour la validation
-      const color = "331 100% 59%";
+      // Shared validation green
+      const color = "var(--retro)";
       const id1 = ++laserIdRef.current;
       const id2 = ++laserIdRef.current;
       const newLasers: Laser[] = [
@@ -149,14 +149,14 @@ export function Board({ grid, state, onSubmit }: BoardProps) {
             </feMerge>
           </filter>
           <linearGradient id="laser-grad-h" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="hsl(331 100% 59%)" stopOpacity="0" />
-            <stop offset="70%" stopColor="hsl(331 100% 68%)" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ffe6f2" stopOpacity="1" />
+            <stop offset="0%" stopColor="hsl(var(--retro))" stopOpacity="0" />
+            <stop offset="70%" stopColor="hsl(var(--laser-bright))" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="hsl(var(--laser-tip))" stopOpacity="1" />
           </linearGradient>
           <linearGradient id="laser-grad-v" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="hsl(331 100% 59%)" stopOpacity="0" />
-            <stop offset="70%" stopColor="hsl(331 100% 68%)" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ffe6f2" stopOpacity="1" />
+            <stop offset="0%" stopColor="hsl(var(--retro))" stopOpacity="0" />
+            <stop offset="70%" stopColor="hsl(var(--laser-bright))" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="hsl(var(--laser-tip))" stopOpacity="1" />
           </linearGradient>
         </defs>
         {lasers.map((l) => {

@@ -24,7 +24,7 @@ export function EndGameDialog({ state, open, onOpenChange, onReset }: EndGameDia
     const grid = state.cells
       .map((row) =>
         row
-          .map((c) => (c.status === "filled" ? "🟧" : "⬜"))
+          .map((c) => (c.status === "filled" ? "🟩" : "⬜"))
           .join("")
       )
       .join("\n");

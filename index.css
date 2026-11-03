@@ -5,7 +5,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 /* Capital Grid — Editorial / Retro direction
-   Palette: Cream (#FBF9F5) · Ink Blue (#1B2A4A) · Rose flashy (#FF2E93) · Vert flashy (#00E676) */
+   Palette: Cream (#FBF9F5) · Ink Blue (#1B2A4A) · Validation Green (#2ECC71) · Vert flashy (#00FF85) */
 
 @layer base {
   :root {
@@ -21,7 +21,7 @@
 
     --primary: 222 47% 20%;
     --primary-foreground: 40 33% 97%;
-    --primary-glow: 331 100% 59%;          /* rose flashy */
+    --primary-glow: 145.44304 63.2% 49.01961%;          /* validation green */
 
     --secondary: 222 47% 20% / 0.05;     /* used via hsl(var(--ink) / 0.05) below */
     --secondary-foreground: 222 47% 20%;
@@ -29,19 +29,19 @@
     --muted: 40 25% 93%;
     --muted-foreground: 222 30% 35%;
 
-    --accent: 331 100% 59%;                /* rose flashy */
-    --accent-foreground: 40 33% 97%;
+    --accent: 145.44304 63.2% 49.01961%;                /* validation green */
+    --accent-foreground: 224.11765 50% 13.33333%;
 
     --destructive: 0 65% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 331 100% 59%;               /* rose flashy */
-    --success-foreground: 40 33% 97%;
+    --success: 145.44304 63.2% 49.01961%;               /* validation green */
+    --success-foreground: 224.11765 50% 13.33333%;
 
     --border: 222 47% 20%;               /* ink blue thin lines */
     --border-strong: 222 47% 20%;
     --input: 222 47% 20%;
-    --ring: 331 100% 59%;
+    --ring: 145.44304 63.2% 49.01961%;
 
     --radius: 0.125rem;
 
@@ -55,8 +55,14 @@
     /* Brand triad as raw tokens */
     --ink: 222 47% 20%;
     --cream: 40 33% 97%;
-    --retro: 331 100% 59%;
-    --retro70: 151 100% 45%;             /* #00E676 — vert flashy */
+    --retro: 145.44304 63.2% 49.01961%;
+    --badge-foreground: 224.11765 50% 13.33333%;
+    --laser-bright: 145 70% 65%;
+    --laser-tip: 145 100% 96%;
+    --cell-border: 222 47% 20% / 0.85;
+    --header-surface: 222 47% 20% / 0.05;
+    --completion-foreground: 222 47% 20%;
+    --retro70: 151.29412 100% 50%;             /* #00FF85 — vert flashy */
 
     --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -64,39 +70,42 @@
     --sidebar-foreground: 222 47% 20%;
     --sidebar-primary: 222 47% 20%;
     --sidebar-primary-foreground: 40 33% 97%;
-    --sidebar-accent: 331 100% 59%;
-    --sidebar-accent-foreground: 40 33% 97%;
+    --sidebar-accent: 145.44304 63.2% 49.01961%;
+    --sidebar-accent-foreground: 224.11765 50% 13.33333%;
     --sidebar-border: 222 47% 20%;
-    --sidebar-ring: 331 100% 59%;
+    --sidebar-ring: 145.44304 63.2% 49.01961%;
   }
 
   .dark {
-    --background: 222 47% 12%;
-    --foreground: 40 33% 95%;
-    --card: 222 47% 14%;
-    --card-foreground: 40 33% 95%;
-    --popover: 222 47% 14%;
-    --popover-foreground: 40 33% 95%;
-    --primary: 40 33% 95%;
-    --primary-foreground: 222 47% 12%;
-    --secondary: 222 40% 20%;
-    --secondary-foreground: 40 33% 95%;
-    --muted: 222 40% 20%;
-    --muted-foreground: 40 20% 70%;
-    --accent: 331 100% 59%;
-    --accent-foreground: 40 33% 95%;
+    --background: 225.71429 48.83721% 8.43137%;
+    --foreground: 42 31.25% 93.72549%;
+    --card: 226.45161 43.66197% 13.92157%;
+    --card-foreground: 42 31.25% 93.72549%;
+    --popover: 226.45161 43.66197% 13.92157%;
+    --popover-foreground: 42 31.25% 93.72549%;
+    --primary: 42 31.25% 93.72549%;
+    --primary-foreground: 225.71429 48.83721% 8.43137%;
+    --secondary: 226.45161 43.66197% 13.92157%;
+    --secondary-foreground: 42 31.25% 93.72549%;
+    --muted: 226.45161 43.66197% 13.92157%;
+    --muted-foreground: 42 20% 75%;
+    --accent-foreground: 224.11765 50% 13.33333%;
+    --success-foreground: 224.11765 50% 13.33333%;
     --destructive: 0 65% 55%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 40 33% 95%;
-    --border-strong: 40 33% 95%;
-    --input: 40 33% 95%;
-    --ring: 331 100% 59%;
-
-    /* Tokens de marque inversés pour le mode night */
-    --ink: 40 33% 95%;
-    --cream: 222 47% 14%;
-    --success: 331 100% 59%;
-    --success-foreground: 222 47% 12%;
+    --destructive-foreground: 42 31.25% 93.72549%;
+    --border: 42 31.25% 93.72549% / 0.25;
+    --border-strong: 42 31.25% 93.72549% / 0.4;
+    --input: 42 31.25% 93.72549% / 0.25;
+    --cell-border: 42 31.25% 93.72549% / 0.25;
+    --header-surface: 226.45161 43.66197% 13.92157%;
+    --ink: 42 31.25% 93.72549%;
+    --cream: 226.45161 43.66197% 13.92157%;
+    --sidebar-background: 225.71429 48.83721% 8.43137%;
+    --sidebar-foreground: 42 31.25% 93.72549%;
+    --sidebar-primary: 42 31.25% 93.72549%;
+    --sidebar-primary-foreground: 225.71429 48.83721% 8.43137%;
+    --sidebar-accent-foreground: 224.11765 50% 13.33333%;
+    --sidebar-border: 42 31.25% 93.72549% / 0.25;
   }
 }
 
@@ -142,7 +151,7 @@
 .cg-cell {
   position: relative;
   background-color: hsl(var(--cream));
-  border: 1px solid hsl(var(--ink) / 0.85);
+  border: 1px solid hsl(var(--cell-border));
   border-radius: 14px;
   overflow: hidden;
   transition:
@@ -151,7 +160,7 @@
     box-shadow 0.4s var(--transition-smooth);
 }
 
-/* Filled / locked state — rose flashy */
+/* Filled / locked state — validation green */
 .cg-cell[data-filled="true"] {
   background-color: hsl(var(--cream));
   border-color: hsl(var(--retro));
@@ -164,7 +173,7 @@
 
 @keyframes cell-lock-corner {
   0% {
-    border-color: hsl(var(--ink) / 0.85);
+    border-color: hsl(var(--cell-border));
     box-shadow:
       inset 3px 0 0 0 hsl(var(--retro)),
       0 0 0 0 hsl(var(--retro) / 0);
@@ -199,7 +208,7 @@
   z-index: 2;
 }
 
-/* Score bubble — rose flashy pill */
+/* Score bubble — validation green pill */
 .cg-score {
   position: absolute;
   bottom: 8px;
@@ -208,7 +217,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: hsl(222 47% 12%);
+  color: hsl(var(--badge-foreground));
   background: hsl(var(--retro));
   border-radius: 9999px;
   padding: 2px 8px;
@@ -255,7 +264,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: hsl(var(--ink) / 0.05);
+  background-color: hsl(var(--header-surface));
   border-radius: 14px;
   min-height: 56px;
   color: hsl(var(--ink));
@@ -285,7 +294,7 @@
 }
 .animate-dot-pop { animation: dot-pop 0.5s var(--transition-smooth) both; }
 
-/* Connection lasers — rose flashy beams */
+/* Connection lasers — validation green beams */
 @keyframes laser-dash {
   from { stroke-dashoffset: var(--len, 100); }
   to   { stroke-dashoffset: 0; }
@@ -323,10 +332,18 @@
     0 0 0 1px hsl(var(--retro70) / 0.5),
     0 0 18px 2px hsl(var(--retro70) / 0.32),
     0 0 36px 8px hsl(var(--retro70) / 0.16);
-  color: hsl(var(--ink));
+  color: hsl(var(--completion-foreground));
   transition:
     border-color 0.5s var(--transition-smooth),
     background-color 0.5s var(--transition-smooth),
     box-shadow 0.5s var(--transition-smooth),
     color 0.5s var(--transition-smooth);
+}
+
+.cg-head[data-complete="true"] > span {
+  color: inherit;
+}
+
+.dark .cg-head[data-complete="true"] {
+  background-color: hsl(var(--retro70));
 }
