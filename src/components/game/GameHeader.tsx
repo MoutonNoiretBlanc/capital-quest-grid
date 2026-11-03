@@ -1,4 +1,6 @@
-import { Heart } from "lucide-react";
+import { Heart, Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface GameHeaderProps {
@@ -9,6 +11,8 @@ interface GameHeaderProps {
 }
 
 export function GameHeader({ lives, maxLives, score, date }: GameHeaderProps) {
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   return (
     <header className="w-full border-b border-border/70 bg-background/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-4xl flex-col gap-3 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:py-7">
@@ -38,6 +42,17 @@ export function GameHeader({ lives, maxLives, score, date }: GameHeaderProps) {
               );
             })}
           </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={isDark ? "Passer en mode jour" : "Passer en mode nuit"}
+            title={isDark ? "Passer en mode jour" : "Passer en mode nuit"}
+            className="h-4 w-4 shrink-0 p-0 text-muted-foreground hover:bg-transparent hover:text-accent"
+          >
+            {isDark ? <Sun strokeWidth={1.5} /> : <Moon strokeWidth={1.5} />}
+          </Button>
           <div className="flex items-baseline gap-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Score
