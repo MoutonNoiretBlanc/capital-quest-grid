@@ -106,6 +106,19 @@
     --sidebar-primary-foreground: 225.71429 48.83721% 8.43137%;
     --sidebar-accent-foreground: 224.11765 50% 13.33333%;
     --sidebar-border: 42 31.25% 93.72549% / 0.25;
+
+    /* Nuit : les verts flashy restent identiques — case #2ECC71, ligne #00FF85 */
+    --primary-glow: 145.44304 63.2% 49.01961%;          /* #2ECC71 */
+    --accent: 145.44304 63.2% 49.01961%;                /* #2ECC71 */
+    --success: 145.44304 63.2% 49.01961%;               /* #2ECC71 */
+    --ring: 145.44304 63.2% 49.01961%;
+    --retro: 145.44304 63.2% 49.01961%;                 /* #2ECC71 — validation case */
+    --retro70: 151.29412 100% 50%;                      /* #00FF85 — ligne/colonne complétée */
+    --badge-foreground: 224.11765 50% 13.33333%;        /* texte foncé #111A33 sur pastille */
+    --laser-bright: 145 70% 65%;
+    --laser-tip: 145 100% 96%;
+    --sidebar-accent: 145.44304 63.2% 49.01961%;
+    --sidebar-ring: 145.44304 63.2% 49.01961%;
   }
 }
 
