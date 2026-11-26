@@ -8,9 +8,10 @@ interface GameHeaderProps {
   maxLives: number;
   score: number;
   date: string;
+  difficulty?: string;
 }
 
-export function GameHeader({ lives, maxLives, score, date }: GameHeaderProps) {
+export function GameHeader({ lives, maxLives, score, date, difficulty }: GameHeaderProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   return (
@@ -22,6 +23,7 @@ export function GameHeader({ lives, maxLives, score, date }: GameHeaderProps) {
           </h1>
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
             {date}
+            {difficulty && <span className="ml-2 opacity-70">· {difficulty}</span>}
           </span>
         </div>
         <div className="flex items-center gap-8">

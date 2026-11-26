@@ -6,7 +6,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Trophy, Skull, Share2 } from "lucide-react";
+import { Trophy, Skull, Copy } from "lucide-react";
 import type { GameState } from "@/types/capital";
 import { toast } from "sonner";
 
@@ -14,10 +14,9 @@ interface EndGameDialogProps {
   state: GameState;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onReset: () => void;
 }
 
-export function EndGameDialog({ state, open, onOpenChange, onReset }: EndGameDialogProps) {
+export function EndGameDialog({ state, open, onOpenChange }: EndGameDialogProps) {
   const won = state.status === "won";
 
   const handleShare = () => {
@@ -86,11 +85,8 @@ export function EndGameDialog({ state, open, onOpenChange, onReset }: EndGameDia
 
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <Button onClick={handleShare} variant="outline" className="flex-1">
-            <Share2 className="mr-2 h-4 w-4" />
-            Partager
-          </Button>
-          <Button onClick={onReset} className="flex-1 bg-foreground">
-            Rejouer
+            <Copy className="mr-2 h-4 w-4" />
+            Copier
           </Button>
         </div>
         <p className="text-center font-mono text-[11px] text-muted-foreground">

@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GridCell } from "./GridCell";
-import { continentVar } from "@/lib/continent";
-import type { Continent, DailyGrid, GameState } from "@/types/capital";
+import type { Capital, DailyGrid, GameState } from "@/types/capital";
+import type { AnswerResult } from "@/lib/gameData";
 
 interface BoardProps {
   grid: DailyGrid;
   state: GameState;
-  onSubmit: (
-    row: number,
-    col: number,
-    name: string
-  ) => { ok: boolean; message: string; points?: number };
+  capitals: Capital[];
+  onSubmit: (row: number, col: number, capitalId: number) => AnswerResult;
 }
 
 interface Laser {
@@ -22,7 +19,7 @@ interface Laser {
   color: string;
 }
 
-export function Board({ grid, state, onSubmit }: BoardProps) {
+export function Board({ grid, state, capitals, onSubmit }: BoardProps) {
   const disabled = state.status !== "playing";
   const wrapRef = useRef<HTMLDivElement>(null);
   const colHeadRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -32,7 +29,7 @@ export function Board({ grid, state, onSubmit }: BoardProps) {
   const laserIdRef = useRef(0);
 
   const fireLasers = useCallback(
-    (row: number, col: number, continent: Continent) => {
+    (row: number, col: number) => {
       const wrap = wrapRef.current;
       const cell = cellRefs.current[row]?.[col];
       const colHead = colHeadRefs.current[col];
@@ -128,6 +125,7 @@ export function Board({ grid, state, onSubmit }: BoardProps) {
             state={state}
             disabled={disabled}
             onSubmit={onSubmit}
+            capitals={capitals}
             colHeadRefs={colHeadRefs}
             rowHeadRefs={rowHeadRefs}
             cellRefs={cellRefs}
@@ -218,6 +216,7 @@ function RowFragment({
   state,
   disabled,
   onSubmit,
+  capitals,
   colHeadRefs,
   rowHeadRefs,
   cellRefs,
@@ -231,10 +230,11 @@ function RowFragment({
   state: GameState;
   disabled: boolean;
   onSubmit: BoardProps["onSubmit"];
+  capitals: Capital[];
   colHeadRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
   rowHeadRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
   cellRefs: React.MutableRefObject<(HTMLDivElement | null)[][]>;
-  onValidated: (row: number, col: number, continent: Continent) => void;
+  onValidated: (row: number, col: number) => void;
   rowComplete: boolean;
   colComplete: boolean[];
 }) {
@@ -262,12 +262,11 @@ function RowFragment({
           colCond={colCond}
           disabled={disabled}
           usedCapitals={state.usedCapitals}
+          capitals={capitals}
+          validIds={grid.cells[row][c]}
           lineComplete={rowComplete || colComplete[c]}
-          onSubmit={(name) => {
-            const result = onSubmit(row, c, name);
-            return result;
-          }}
-          onValidated={(continent) => onValidated(row, c, continent)}
+          onSubmit={(id) => onSubmit(row, c, id)}
+          onValidated={() => onValidated(row, c)}
         />
       ))}
     </>

@@ -1,43 +1,41 @@
 export type Continent = "Europe" | "Asie" | "Afrique" | "Amérique" | "Océanie";
-export type Religion = "Chrétien" | "Musulman" | "Bouddhiste" | "Hindou";
 
+/** Une capitale de /data/capitals.json */
 export interface Capital {
+  id: number;
   name: string;
   country: string;
-  continent: Continent;
-  religion: Religion;
-  foundedYear: number;
-  hasMetro: boolean;
-  population: number;
+  flag: string;
+  iso: string;
+  local: string;
+  points: number;
+  alternative: boolean;
+  search: string[];
 }
-
-export type ConditionType =
-  | { kind: "continent"; value: Continent }
-  | { kind: "religion"; value: Religion }
-  | { kind: "metro"; value: boolean }
-  | { kind: "foundedBefore"; year: number }
-  | { kind: "foundedAfter"; year: number };
 
 export interface Condition {
   id: string;
   label: string;
-  test: (c: Capital) => boolean;
 }
 
 export interface DailyGrid {
   date: string;
   rows: Condition[];
   cols: Condition[];
+  /** cells[ligne][colonne] = id des capitales valides */
+  cells: number[][][];
+  difficulte?: string;
 }
 
 export type CellStatus = "empty" | "filled";
 
 export interface CellState {
   status: CellStatus;
+  capitalId?: number;
   capitalName?: string;
   country?: string;
+  iso?: string;
   score?: number;
-  continent?: Continent;
 }
 
 export interface GameState {
@@ -46,5 +44,5 @@ export interface GameState {
   lives: number;
   score: number;
   status: "playing" | "won" | "lost";
-  usedCapitals: string[];
+  usedCapitals: number[];
 }

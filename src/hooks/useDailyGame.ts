@@ -1,131 +1,43 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { generateDailyGrid, getTodayDateString, findCapital, rarityScore } from "@/lib/dailyGrid";
-import type { CellState, GameState } from "@/types/capital";
+import { useCallback, useEffect, useState } from "react";
+import type { Capital, DailyGrid, GameState } from "@/types/capital";
+import { applyAnswer, freshState, type AnswerResult } from "@/lib/gameData";
 
-const STORAGE_PREFIX = "capital-grid-";
-
-function emptyCells(): CellState[][] {
-  return Array.from({ length: 3 }, () =>
-    Array.from({ length: 3 }, () => ({ status: "empty" as const }))
-  );
-}
+const key = (date: string) => `capitalgrid:${date}`;
 
 function loadState(date: string): GameState {
   try {
-    const raw = localStorage.getItem(STORAGE_PREFIX + date);
-    if (raw) return JSON.parse(raw) as GameState;
+    const raw = localStorage.getItem(key(date));
+    if (raw) {
+      const s = JSON.parse(raw) as GameState;
+      if (s && Array.isArray(s.cells) && Array.isArray(s.usedCapitals)) return s;
+    }
   } catch {
     // ignore
   }
-  return {
-    date,
-    cells: emptyCells(),
-    lives: 3,
-    score: 0,
-    status: "playing",
-    usedCapitals: [],
-  };
+  return freshState(date);
 }
 
-function saveState(state: GameState) {
-  try {
-    localStorage.setItem(STORAGE_PREFIX + state.date, JSON.stringify(state));
-  } catch {
-    // ignore
-  }
-}
-
-export function useDailyGame() {
-  const date = useMemo(() => getTodayDateString(), []);
-  const grid = useMemo(() => generateDailyGrid(date), [date]);
-  const [state, setState] = useState<GameState>(() => loadState(date));
+export function useDailyGame(grid: DailyGrid, capitals: Capital[]) {
+  const [state, setState] = useState<GameState>(() => loadState(grid.date));
 
   useEffect(() => {
-    saveState(state);
+    try {
+      localStorage.setItem(key(state.date), JSON.stringify(state));
+    } catch {
+      // ignore
+    }
   }, [state]);
 
   const submitAnswer = useCallback(
-    (
-      row: number,
-      col: number,
-      capitalName: string
-    ): { ok: boolean; message: string; points?: number } => {
-      if (state.status !== "playing") {
-        return { ok: false, message: "Partie terminée" };
-      }
-      if (state.cells[row][col].status === "filled") {
-        return { ok: false, message: "Case déjà remplie" };
-      }
-      const capital = findCapital(capitalName);
-      if (!capital) {
-        return { ok: false, message: "Capitale inconnue" };
-      }
-      if (state.usedCapitals.includes(capital.name)) {
-        // Treat as wrong: lose a life
-        setState((s) => {
-          const lives = s.lives - 1;
-          return {
-            ...s,
-            lives,
-            status: lives <= 0 ? "lost" : s.status,
-          };
-        });
-        return { ok: false, message: `${capital.name} a déjà été utilisée` };
-      }
-      const rowCond = grid.rows[row];
-      const colCond = grid.cols[col];
-      const valid = rowCond.test(capital) && colCond.test(capital);
-      if (!valid) {
-        setState((s) => {
-          const lives = s.lives - 1;
-          return {
-            ...s,
-            lives,
-            status: lives <= 0 ? "lost" : s.status,
-          };
-        });
-        return {
-          ok: false,
-          message: `${capital.name} ne satisfait pas les deux conditions`,
-        };
-      }
-      const points = rarityScore(capital);
-      setState((s) => {
-        const cells = s.cells.map((r) => r.map((c) => ({ ...c })));
-        cells[row][col] = {
-          status: "filled",
-          capitalName: capital.name,
-          country: capital.country,
-          score: points,
-          continent: capital.continent,
-        };
-        const filledCount = cells.flat().filter((c) => c.status === "filled").length;
-        const won = filledCount === 9;
-        return {
-          ...s,
-          cells,
-          score: s.score + points,
-          usedCapitals: [...s.usedCapitals, capital.name],
-          status: won ? "won" : s.status,
-        };
-      });
-      return { ok: true, message: `+${points} pts`, points };
+    (row: number, col: number, capitalId: number): AnswerResult => {
+      const capital = capitals.find((c) => c.id === capitalId);
+      if (!capital) return { ok: false, message: "Capitale inconnue" };
+      const { state: next, result } = applyAnswer(state, grid, row, col, capital);
+      setState(next);
+      return result;
     },
-    [grid, state]
+    [state, grid, capitals]
   );
 
-  const reset = useCallback(() => {
-    const fresh: GameState = {
-      date,
-      cells: emptyCells(),
-      lives: 3,
-      score: 0,
-      status: "playing",
-      usedCapitals: [],
-    };
-    setState(fresh);
-    saveState(fresh);
-  }, [date]);
-
-  return { grid, state, submitAnswer, reset };
+  return { state, submitAnswer };
 }

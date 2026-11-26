@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/dialog";
 import { CapitalSearch } from "./CapitalSearch";
 import { cn } from "@/lib/utils";
-import { continentVar } from "@/lib/continent";
 import { flagImgSrc } from "@/lib/countryFlags";
-import type { CellState, Condition, Continent } from "@/types/capital";
+import type { Capital, CellState, Condition } from "@/types/capital";
+import { countAvailable, type AnswerResult } from "@/lib/gameData";
 import { toast } from "sonner";
 
 interface GridCellProps {
@@ -19,41 +19,31 @@ interface GridCellProps {
   rowCond: Condition;
   colCond: Condition;
   disabled: boolean;
-  usedCapitals: string[];
+  usedCapitals: number[];
+  capitals: Capital[];
+  validIds: number[];
   lineComplete?: boolean;
-  onSubmit: (name: string) => { ok: boolean; message: string; points?: number };
-  onValidated?: (continent: Continent) => void;
+  onSubmit: (capitalId: number) => AnswerResult;
+  onValidated?: () => void;
 }
 
 export const GridCell = forwardRef<HTMLDivElement, GridCellProps>(function GridCell(
-  { cell, rowCond, colCond, disabled, usedCapitals, lineComplete, onSubmit, onValidated },
+  { cell, rowCond, colCond, disabled, usedCapitals, capitals, validIds, lineComplete, onSubmit, onValidated },
   ref
 ) {
   const [open, setOpen] = useState(false);
   const [shake, setShake] = useState(false);
 
-  const handleSelect = (name: string) => {
-    const result = onSubmit(name);
+  const handleSelect = (cap: Capital) => {
+    const result = onSubmit(cap.id);
+    setOpen(false);
     if (result.ok) {
-      // Find the continent from the just-submitted capital name via the cell update
-      // We rely on onValidated via the parent capturing continent through state — but here
-      // we pass a placeholder; Board will read the updated cell state after re-render.
-      // Simpler: fire onValidated immediately using a lookup.
-      // We import findCapital to get continent.
-      import("@/lib/dailyGrid").then(({ findCapital }) => {
-        const cap = findCapital(name);
-        if (cap) onValidated?.(cap.continent);
-      });
-      toast.success(`${name}`, {
-        description: result.message,
-        duration: 2200,
-      });
-      setOpen(false);
+      onValidated?.();
+      toast.success(cap.name, { description: result.message, duration: 2200 });
     } else {
       toast.error(result.message);
       setShake(true);
       setTimeout(() => setShake(false), 400);
-      setOpen(false);
     }
   };
 
@@ -65,7 +55,7 @@ export const GridCell = forwardRef<HTMLDivElement, GridCellProps>(function GridC
         data-complete={lineComplete ? "true" : "false"}
         style={
           {
-            ["--cell-accent" as string]: `hsl(${continentVar(cell.continent)})`,
+            ["--cell-accent" as string]: "hsl(var(--c-europe))",
           } as React.CSSProperties
         }
         className="cg-cell relative aspect-square animate-fade-up"
@@ -78,10 +68,10 @@ export const GridCell = forwardRef<HTMLDivElement, GridCellProps>(function GridC
           </p>
           <p className="flex items-center justify-center gap-1.5 text-[10px] leading-tight text-muted-foreground/80 sm:text-[11px]">
             <span>{cell.country}</span>
-            {flagImgSrc(cell.country) && (
+            {flagImgSrc(cell.iso) && (
               <img
-                src={flagImgSrc(cell.country)}
-                srcSet={`${flagImgSrc(cell.country, 20)} 1x, ${flagImgSrc(cell.country, 40)} 2x`}
+                src={flagImgSrc(cell.iso)}
+                srcSet={`${flagImgSrc(cell.iso, 20)} 1x, ${flagImgSrc(cell.iso, 40)} 2x`}
                 width={16}
                 height={12}
                 alt=""
@@ -137,8 +127,14 @@ export const GridCell = forwardRef<HTMLDivElement, GridCellProps>(function GridC
               {rowCond.label} <span className="text-foreground/40">×</span>{" "}
               {colCond.label}
             </DialogDescription>
+            <p className="font-mono text-[11px] text-muted-foreground">
+              {(() => {
+                const n = countAvailable(validIds, usedCapitals);
+                return `${n} réponse${n > 1 ? "s" : ""} encore disponible${n > 1 ? "s" : ""}`;
+              })()}
+            </p>
           </DialogHeader>
-          <CapitalSearch autoFocus onSelect={handleSelect} excluded={usedCapitals} />
+          <CapitalSearch autoFocus capitals={capitals} onSelect={handleSelect} excluded={usedCapitals} />
         </DialogContent>
       </Dialog>
     </>

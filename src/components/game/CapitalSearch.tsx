@@ -1,24 +1,26 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { searchCapitals } from "@/lib/dailyGrid";
+import { searchCapitals } from "@/lib/gameData";
+import { flagImgSrc } from "@/lib/countryFlags";
 import type { Capital } from "@/types/capital";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface CapitalSearchProps {
-  onSelect: (name: string) => void;
-  excluded?: string[];
+  capitals: Capital[];
+  onSelect: (capital: Capital) => void;
+  excluded?: number[];
   autoFocus?: boolean;
 }
 
-export function CapitalSearch({ onSelect, excluded = [], autoFocus }: CapitalSearchProps) {
+export function CapitalSearch({ capitals, onSelect, excluded = [], autoFocus }: CapitalSearchProps) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const results: Capital[] = query.trim().length > 0 ? searchCapitals(query, 8) : [];
+  const results = searchCapitals(capitals, query, excluded, 8);
 
   const handleSelect = (cap: Capital) => {
     setQuery("");
-    onSelect(cap.name);
+    onSelect(cap);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -28,9 +30,9 @@ export function CapitalSearch({ onSelect, excluded = [], autoFocus }: CapitalSea
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActive((a) => Math.max(a - 1, 0));
-    } else if (e.key === "Enter" && results[active]) {
+    } else if (e.key === "Enter" && results.length > 0) {
       e.preventDefault();
-      handleSelect(results[active]);
+      handleSelect(results[active] ?? results[0]);
     }
   };
 
@@ -52,36 +54,40 @@ export function CapitalSearch({ onSelect, excluded = [], autoFocus }: CapitalSea
       </div>
       {results.length > 0 && (
         <ul className="mt-2 max-h-64 overflow-y-auto rounded-sm border border-border/80 bg-popover">
-          {results.map((cap, i) => {
-            const isUsed = excluded.includes(cap.name);
-            return (
-              <li key={cap.name}>
-                <button
-                  type="button"
-                  disabled={isUsed}
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => handleSelect(cap)}
-                  className={cn(
-                    "flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors",
-                    i === active && !isUsed && "bg-secondary",
-                    isUsed && "cursor-not-allowed opacity-40"
+          {results.map((cap, i) => (
+            <li key={cap.id}>
+              <button
+                type="button"
+                onMouseEnter={() => setActive(i)}
+                onClick={() => handleSelect(cap)}
+                className={cn(
+                  "flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition-colors",
+                  i === active && "bg-secondary"
+                )}
+              >
+                <span className="flex items-center gap-2">
+                  {flagImgSrc(cap.iso) && (
+                    <img
+                      src={flagImgSrc(cap.iso)}
+                      srcSet={`${flagImgSrc(cap.iso, 20)} 1x, ${flagImgSrc(cap.iso, 40)} 2x`}
+                      width={16}
+                      height={12}
+                      alt=""
+                      aria-hidden
+                      className="inline-block h-3 w-auto rounded-[2px] shadow-[0_0_0_1px_hsl(var(--border))]"
+                      loading="lazy"
+                    />
                   )}
-                >
                   <span className="font-display font-semibold">{cap.name}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {cap.country}
-                    {isUsed && " · utilisée"}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">{cap.country}</span>
+              </button>
+            </li>
+          ))}
         </ul>
       )}
       {query.trim() && results.length === 0 && (
-        <p className="mt-2 px-1 font-mono text-xs text-muted-foreground">
-          Aucune capitale trouvée.
-        </p>
+        <p className="mt-2 px-1 font-mono text-xs text-muted-foreground">Aucune capitale trouvée.</p>
       )}
     </div>
   );
